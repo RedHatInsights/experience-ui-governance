@@ -25,13 +25,9 @@ Data layer hooks get ALL dependencies from `useAppServices()`, not direct import
 
 Components must not use raw feature flag primitives (`useFlag`, `useFlags`). Instead, create semantic feature detection hooks that encapsulate the flag name and detection mechanism. Components ask "is this feature available," not "what is the flag name."
 
-Semantic hooks live in:
-- `src/shared/hooks/` — for capabilities used across the app (e.g. `useFedRAMPMode`, `useWorkspacesFlag`)
-- `src/{version}/hooks/` — for capabilities scoped to one version of the app
+Semantic hooks live in `src/capabilities/`. This is the only directory that may import from `@unleash/proxy-client-react`. Everything else consumes the semantic booleans exported from `src/capabilities/`.
 
-The hook is the only file that imports from `@unleash/proxy-client-react`. Everything else consumes the semantic boolean. App shell files (`Iam.tsx`) and routing files may suppress the lint ban with `eslint-disable` and a reason — these are the legitimate exception where flag gating happens at the routing level.
-
-ESLint's `no-restricted-imports` enforces this.
+ESLint's `no-restricted-imports` enforces the `useFlag` ban. The `src/capabilities/` directory is exempted from this ban since it is the detection logic layer.
 
 ## Navigation
 

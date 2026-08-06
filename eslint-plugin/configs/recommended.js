@@ -22,7 +22,7 @@ module.exports = {
             name: '@unleash/proxy-client-react',
             importNames: ['useFlag', 'useFlags', 'useFlagsStatus'],
             message:
-              'Do not use raw feature flag primitives. Create a semantic feature detection hook (e.g. useWorkspacesFlag) that encapsulates the flag name. Components ask "is this feature available," not "what is the flag name." App shell and routing files may suppress with eslint-disable.',
+              'Do not use raw feature flag primitives. Create a semantic feature detection hook in src/capabilities/ (e.g. useFedRAMPMode, useWorkspacesFlag). Only src/capabilities/ may import from @unleash/proxy-client-react.',
           },
           {
             name: 'react-router-dom',
