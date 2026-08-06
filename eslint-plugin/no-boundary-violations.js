@@ -7,10 +7,12 @@
  *   1. Feature islands (src/features/X) cannot import from other islands (src/features/Y)
  *   2. Shared code (src/shared) cannot import from any feature island (src/features/*)
  *
- * Only checks imports that reference the project's own source tree (relative
- * paths or paths containing "features/" or "shared/"). External packages are
- * never flagged.
+ * Resolves relative imports against the file's directory so that
+ * `../../other-feature/Foo` is correctly detected as a cross-feature import
+ * even though the import string doesn't contain "features/".
  */
+
+const path = require('node:path');
 
 /** @type {import('eslint').Rule.RuleModule} */
 module.exports = {
@@ -36,15 +38,25 @@ module.exports = {
 
     if (!featureMatch && !isShared) return {};
 
+    function resolveFeature(source) {
+      if (source.startsWith('.')) {
+        const dir = path.dirname(filename);
+        const resolved = path.resolve(dir, source).replace(/\\/g, '/');
+        const match = resolved.match(/\/features\/([^/]+)/);
+        return match ? match[1] : null;
+      }
+      const match = source.match(/features\/([^/]+)/);
+      return match ? match[1] : null;
+    }
+
     return {
       ImportDeclaration(node) {
         const source = node.source.value;
         if (typeof source !== 'string') return;
+        if (!source.startsWith('.') && !source.includes('features/')) return;
 
-        const importedFeatureMatch = source.match(/features\/([^/]+)/);
-        if (!importedFeatureMatch) return;
-
-        const importedFeature = importedFeatureMatch[1];
+        const importedFeature = resolveFeature(source);
+        if (!importedFeature) return;
 
         if (isShared) {
           context.report({
