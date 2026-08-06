@@ -1,7 +1,7 @@
 const enforceStoryPatterns = require('./enforce-story-patterns');
 const requireUseTableState = require('./require-use-table-state');
 const noDirectUserType = require('./no-direct-user-type');
-const noCrossFeatureImports = require('./no-cross-feature-imports');
+const noBoundaryViolations = require('./no-boundary-violations');
 const noJestSnapshot = require('./no-jest-snapshot');
 
 module.exports = {
@@ -9,7 +9,7 @@ module.exports = {
     'enforce-story-patterns': enforceStoryPatterns,
     'require-use-table-state': requireUseTableState,
     'no-direct-user-type': noDirectUserType,
-    'no-cross-feature-imports': noCrossFeatureImports,
+    'no-boundary-violations': noBoundaryViolations,
     'no-jest-snapshot': noJestSnapshot,
   },
   configs: {
