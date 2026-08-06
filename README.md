@@ -6,18 +6,36 @@ Shared governance infrastructure for Experience UI team repos. One source of tru
 
 | Directory | What it is | How repos consume it |
 |-----------|-----------|---------------------|
-| `eslint-plugin/` | Shared ESLint rules (enforce-story-patterns, require-use-table-state, no-direct-user-type) | `npm install github:RedHatInsights/experience-ui-governance` then `require('experience-ui-governance/eslint-plugin')` |
+| `standards/` | Team engineering standards (architecture, testing, data layer, mocking, code style, CI, E2E) | Repo's CLAUDE.md references `node_modules/experience-ui-governance/standards/index.md` |
+| `eslint-plugin/` | Shared ESLint rules (enforce-story-patterns, require-use-table-state, no-direct-user-type) | `require('experience-ui-governance/eslint-plugin')` |
 | `.github/workflows/` | Reusable CI workflows (Storybook build+test, Chromatic upload) | `uses: RedHatInsights/experience-ui-governance/.github/workflows/reusable-storybook.yml@main` |
 | `templates/` | CodeRabbit config template | Copy to your repo as `.coderabbit.yml` and customize |
+
+## Install
+
+```bash
+npm install --save-dev github:RedHatInsights/experience-ui-governance
+```
+
+## Standards usage
+
+In your repo's CLAUDE.md or AGENTS.md:
+
+```markdown
+## Team Standards
+Read `node_modules/experience-ui-governance/standards/index.md` for team-wide rules.
+The following repo-specific rules extend those standards:
+...
+```
+
+Standards are split by topic so repos can reference selectively. See [standards/index.md](standards/index.md) for the full list.
 
 ## ESLint plugin usage
 
 ```js
-// eslint.config.js
 const experienceUi = require('experience-ui-governance/eslint-plugin');
 
 module.exports = defineConfig(
-  // ...
   {
     files: ['src/**/*.ts', 'src/**/*.tsx'],
     plugins: { 'experience-ui': experienceUi },
@@ -38,12 +56,6 @@ module.exports = defineConfig(
 ## Reusable workflow usage
 
 ```yaml
-# .github/workflows/storybook.yml
-name: Storybook
-on:
-  pull_request:
-    branches: [master]
-
 jobs:
   storybook:
     uses: RedHatInsights/experience-ui-governance/.github/workflows/reusable-storybook.yml@main
@@ -55,3 +67,7 @@ jobs:
 - [experience-ui-starter-app](https://github.com/RedHatInsights/experience-ui-starter-app)
 - notifications-frontend (planned)
 - platform-settings-ui (planned)
+
+## Relationship to hcc-repo-readiness
+
+[hcc-repo-readiness](https://github.com/RedHatInsights/hcc-repo-readiness) evaluates repos against a scoring rubric. Its `standards/experience-ui.md` points here for the actual standards content — this repo is the source of truth, hcc-repo-readiness is the scorecard.
