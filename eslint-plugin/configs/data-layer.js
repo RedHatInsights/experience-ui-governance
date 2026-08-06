@@ -1,5 +1,5 @@
 /**
- * ESLint config for data layer files (**/data/queries/**\/*.ts).
+ * ESLint config for data layer files (data/queries/).
  *
  * Enforces the DI contract: data layer hooks get ALL dependencies from
  * useAppServices(), never from direct platform hook imports. This ensures
