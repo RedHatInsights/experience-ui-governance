@@ -1,0 +1,7 @@
+{
+  "name": "experience-ui-governance",
+  "version": "1.0.0",
+  "description": "Shared governance for Experience UI team: ESLint rules, CodeRabbit templates, reusable CI workflows",
+  "license": "Apache-2.0",
+  "keywords": ["eslint", "governance", "experience-ui", "hcc"]
+}
