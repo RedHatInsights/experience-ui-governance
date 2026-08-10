@@ -24,12 +24,33 @@ const restrictedImportPaths = [
     message:
       'Use AppLink for links and useAppNavigate for programmatic navigation. Direct react-router-dom navigation bypasses Chrome basename handling.',
   },
+  {
+    name: '@patternfly/react-core',
+    message:
+      'Do not use global PatternFly imports. Use dynamic sub-paths: import { Alert } from "@patternfly/react-core/dist/dynamic/components/Alert".',
+  },
+  {
+    name: '@patternfly/react-table',
+    message:
+      'Do not use global PatternFly imports. Use dynamic sub-paths: import { Table } from "@patternfly/react-table/dist/dynamic/components/Table".',
+  },
+  {
+    name: '@patternfly/react-icons',
+    message:
+      'Do not use global PatternFly icon imports. Use absolute paths: import CheckIcon from "@patternfly/react-icons/dist/js/icons/check-icon".',
+  },
+  {
+    name: '@patternfly/react-component-groups',
+    message:
+      'Do not use global PatternFly imports. Use dynamic sub-paths: import PageHeader from "@patternfly/react-component-groups/dist/dynamic/PageHeader".',
+  },
 ];
 
 module.exports = {
   restrictedImportPaths,
   rules: {
     'experience-ui/require-use-table-state': 'error',
+    'no-console': ['error', { allow: ['error'] }],
     'no-restricted-imports': ['error', { paths: restrictedImportPaths }],
   },
 };
